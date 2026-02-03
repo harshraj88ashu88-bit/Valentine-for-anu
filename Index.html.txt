@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Anu ❤️</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Arial', sans-serif;
+}
+body, html{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+/* COMMON */
+.page{
+    width:100%;
+    height:100%;
+    position:absolute;
+    top:0;
+    left:0;
+    display:none;
+    background-size:cover;
+    background-position:center;
+    padding:30px;
+}
+.show{
+    display:block;
+}
+.text-green{ color:lime; }
+.text-red{ color:red; }
+.text-purple{ color:purple; }
+.text-pink{ color:hotpink; }
+
+/* PAGE 1 */
+#page1{
+    background-image:url('bg1.jpg');
+}
+.content{
+    max-width:90%;
+}
+p{
+    font-size:18px;
+    margin:10px 0;
+}
+.next-btn{
+    position:absolute;
+    right:20px;
+    bottom:20px;
+    padding:12px 25px;
+    font-size:18px;
+    background:#fff;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+/* PAGE 2 */
+#page2{
+    background-image:url('bg2.jpg');
+    text-align:center;
+}
+.big{
+    font-size:42px;
+    margin-top:40px;
+}
+.btn{
+    padding:12px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    margin:20px;
+}
+.yes{
+    background:blue;
+    color:white;
+}
+.no{
+    background:red;
+    color:white;
+    position:absolute;
+}
+
+/* HEARTS */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:24px;
+    animation:fly 4s linear forwards;
+}
+@keyframes fly{
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+/* PAGE 3 */
+#page3{
+    background-image:url('bg3.jpg');
+    text-align:center;
+}
+.thanks{
+    font-size:48px;
+    margin-top:40%;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+    <source src="Music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page show">
+<div class="content">
+<h1 class="text-red">Hey anu 😗</h1>
+
+<p class="text-green">1. How are you anu</p>
+
+<p class="text-green">
+2. I know ki tum kisi ke upar bharosha nahi hai , 
+lakin mai chahta hu tum mere upar bharosha kro ,
+mai tum se baat karta hu to muje khushi milti hai .
+</p>
+
+<p class="text-green">
+03. pata hai 1st time tumhe dekha tha to muje laga tha
+hum dusri baar mil rhe hai ya baat kar rhe hai .
+</p>
+
+<p class="text-green">
+04. pata na yesa q lag rha may be mile hoge kahi ,
+mai ya tum notice nahi kiye hoge .
+</p>
+
+<p class="text-green">
+3. tum muje kamal ki lagti ho anu pata na kyu yesa hai
+</p>
+
+<p class="text-green">06. tum se baat karta hu to khushi milti hai anu</p>
+
+<p class="text-green">
+07. tumhri aakhe muje psnd hai ,
+tum se baat karna psnd hai , tum psnd ho .
+</p>
+
+<h2 class="text-red">08. ANU</h2>
+</div>
+
+<button class="next-btn" onclick="goPage(2)">NEXT ➜</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+<h1 class="big text-red">Hey Anu</h1>
+<h2 class="big text-purple">Will you be my Valentine 💜</h2>
+
+<button class="btn yes" onclick="yesClick()">YES</button>
+<button id="noBtn" class="btn no" onclick="moveNo()">NO</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+<h1 class="thanks text-red">THANK YOU SO MUCH ANU ❤️</h1>
+<h2 class="text-pink">— You Harsh</h2>
+</div>
+
+<script>
+let noTexts = ["NO", "Are you sure?", "Ek baar soch lo"];
+let noIndex = 0;
+
+function goPage(n){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+    document.getElementById('page'+n).classList.add('show');
+}
+
+function moveNo(){
+    const btn = document.getElementById('noBtn');
+    noIndex = (noIndex + 1) % noTexts.length;
+    btn.innerText = noTexts[noIndex];
+    btn.style.left = Math.random() * 80 + "%";
+    btn.style.top = Math.random() * 80 + "%";
+}
+
+function yesClick(){
+    for(let i=0;i<60;i++){
+        let h = document.createElement('div');
+        h.className = 'heart';
+        h.innerText = '❤️';
+        h.style.left = Math.random()*100 + "vw";
+        h.style.fontSize = (20 + Math.random()*20) + "px";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),4000);
+    }
+    setTimeout(()=>goPage(3),1500);
+}
+</script>
+
+</body>
+</html>
